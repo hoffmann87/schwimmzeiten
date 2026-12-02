@@ -96,6 +96,8 @@ const PEOPLE=[
  {name:'Lukas Gölzer',short:'Lukas G.',year:2017,initials:'LG',club:'Schwimmverein Oberkochen',color:'#8959a6',pale:'#f0e9f9'},
  {name:'Lukas Janzen',short:'Lukas J.',year:2017,initials:'LJ',club:'Aalener Sportallianz',color:'#527b36',pale:'#e8f2df'}
 ];
+// Namenslisten automatisch nach Vorname, bei gleichem Vornamen nach Nachname sortieren.
+PEOPLE.sort((a,b)=>a.name.localeCompare(b.name,'de'));
 const MEETS=[...new Set(SEED_RESULTS.map(r=>r.event))].sort((a,b)=>{
  const latestDate=event=>SEED_RESULTS.reduce((latest,r)=>r.event===event&&r.date>latest?r.date:latest,'');
  return latestDate(b).localeCompare(latestDate(a))||a.localeCompare(b,'de');
